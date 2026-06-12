@@ -92,34 +92,34 @@ if (isset($_POST["confirm"])) {
 <?php
 //CHECK BOXES
 
-if (isset($_POST["submit"])) {
-    if (isset($_POST["pizza"])) {
-        echo "You liked Pizza! <br>";
-    }
-    if (isset($_POST["hamburger"])) {
-        echo "You liked hamburger! <br>";
-    }
-    if (isset($_POST["hotDog"])) {
-        echo "You liked hotDog! <br>";
-    }
-    if (isset($_POST["taco"])) {
-        echo "You liked taco! <br>";
-    }
+// if (isset($_POST["submit"])) {
+//     if (isset($_POST["pizza"])) {
+//         echo "You liked Pizza! <br>";
+//     }
+//     if (isset($_POST["hamburger"])) {
+//         echo "You liked hamburger! <br>";
+//     }
+//     if (isset($_POST["hotDog"])) {
+//         echo "You liked hotDog! <br>";
+//     }
+//     if (isset($_POST["taco"])) {
+//         echo "You liked taco! <br>";
+//     }
 
 
-    if (empty($_POST["pizza"])) {
-        echo "You Don't liked pizza! <br>";
-    }
-    if (empty($_POST["hamburger"])) {
-        echo "You Don't hamburger! <br>";
-    }
-    if (empty($_POST["hotDog"])) {
-        echo "You Don't hotDog! <br>";
-    }
-    if (empty($_POST["taco"])) {
-        echo "You Don't taco! <br>";
-    }
-}
+//     if (empty($_POST["pizza"])) {
+//         echo "You Don't liked pizza! <br>";
+//     }
+//     if (empty($_POST["hamburger"])) {
+//         echo "You Don't hamburger! <br>";
+//     }
+//     if (empty($_POST["hotDog"])) {
+//         echo "You Don't hotDog! <br>";
+//     }
+//     if (empty($_POST["taco"])) {
+//         echo "You Don't taco! <br>";
+//     }
+// }
 
 
 ?>
@@ -151,12 +151,12 @@ if (isset($_POST["submit"])) {
 <?php
 // SANITIZE or VALIDATE input
 
-if (isset($_POST["login"])) {
-    $username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS);
-    $age = filter_input(INPUT_POST, "age", FILTER_SANITIZE_NUMBER_INT);
-    echo "Hello {$username} <br>";
-    echo "Age: {$age}";
-}
+// if (isset($_POST["login"])) {
+//     $username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_SPECIAL_CHARS);
+//     $age = filter_input(INPUT_POST, "age", FILTER_SANITIZE_NUMBER_INT);
+//     echo "Hello {$username} <br>";
+//     echo "Age: {$age}";
+// }
 ?> 
 ....................................................................................................
 -->
@@ -167,7 +167,7 @@ if (isset($_POST["login"])) {
         //              Sections of our website become reusable
         //              Changes only need to be made in one place
 
-        include("header.html");
+        // include("header.html");
         ?>
 
 <!DOCTYPE html>
@@ -194,45 +194,45 @@ include("footer.html");
 
 <!-- <?php
 
-        // cookie = Information about a user stored in a user's web-browser
-        //          targeted advertisements, browsing preferences, and
-        //          other non-sensitive data
-        //          F12 -> applications to view cookies
+        // // cookie = Information about a user stored in a user's web-browser
+        // //          targeted advertisements, browsing preferences, and
+        // //          other non-sensitive data
+        // //          F12 -> applications to view cookies
 
-        setcookie("fav_food", "pizza", time() + (86400 * 2), "/");
-        setcookie("fav_drink", "coffee", time() + (86400 * 3), "/");
-        setcookie("fav_dessert", "ice cream", time() + (86400 * 4), "/");
+        // setcookie("fav_food", "pizza", time() + (86400 * 2), "/");
+        // setcookie("fav_drink", "coffee", time() + (86400 * 3), "/");
+        // setcookie("fav_dessert", "ice cream", time() + (86400 * 4), "/");
 
-        foreach ($_COOKIE as $key => $value) {
-            echo "{$key} = {$value} <br>";
-        }
+        // foreach ($_COOKIE as $key => $value) {
+        //     echo "{$key} = {$value} <br>";
+        // }
 
 
-        if (isset($_COOKIE["fav_food"])) {
-            echo "BUY SOME {$_COOKIE["fav_food"]} !!!";
-        } else {
-            echo "I don't know your favorite food";
-        }
+        // if (isset($_COOKIE["fav_food"])) {
+        //     echo "BUY SOME {$_COOKIE["fav_food"]} !!!";
+        // } else {
+        //     echo "I don't know your favorite food";
+        // }
         ?>
 ....................................................................................................
 -->
 <!-- 
 <?php
-session_start();
+// session_start();
 
 
-if (isset($_POST["login"])) {
+// if (isset($_POST["login"])) {
 
-    if (!empty($_POST["username"]) && !empty($_POST["password"])) {
-        $_SESSION["username"] = $_POST["username"];
-        $_SESSION["password"] = $_POST["password"];
+//     if (!empty($_POST["username"]) && !empty($_POST["password"])) {
+//         $_SESSION["username"] = $_POST["username"];
+//         $_SESSION["password"] = $_POST["password"];
 
-        header("Location: home.php");
-    }
+//         header("Location: home.php");
+//     }
     // else{
     //     echo "Missing username/password <br>";
     // }
-}
+// }
 
 // $_SESSION["username"] = "Pritam";
 // $_SESSION["password"] = "123";
@@ -311,41 +311,50 @@ if (isset($_POST["login"])) {
 <!-- 
 <?php
 // HASHING: 
-$password = "Pizza123";
+// $password = "Pizza123";
 
-$hash = password_hash($password, PASSWORD_DEFAULT);
+// $hash = password_hash($password, PASSWORD_DEFAULT);
 
-if (password_verify("Pizza123", $hash)) {
-    echo "You are logged in";
-} else {
-    echo "Incorrect password";
-}
+// if (password_verify("Pizza123", $hash)) {
+//     echo "You are logged in";
+// } else {
+//     echo "Incorrect password";
+// }
 ?> 
 ....................................................................................................
 -->
 
 <!-- <?php
-$db_server = "127.0.0.1";
-$db_user = "root";
-$db_pass = "";
-$db_name = "businessdb";
-$db_port = 3307;
+    //PHP insert into mysql
 
-try{
-$conn = mysqli_connect(
-    $db_server,
-    $db_user,
-    $db_pass,
-    $db_name,
-    $db_port
-);
-}catch(mysqli_sql_exception){
-    echo "Could not connect";
-}
+    // include("database.php");
+    
+    // $sql = "INSERT INTO users (user,password)
+    //         VALUES ('pritam','pritam1')";
 
-if ($conn) {
-    echo "You are connected";
-}
+    // mysqli_query($conn,$sql);
+
+    // mysqli_close($conn);
 ?>
 ....................................................................................................
 -->
+
+
+<!-- <?php
+    // include("database.php");
+    
+    // $sql = "SELECT * FROM users WHERE user = 'pritam' ";
+    // $result = mysqli_query($conn,$sql);
+
+    // if(mysqli_num_rows($result)>0){
+    //         $row = mysqli_fetch_assoc($result);
+    //         echo $row["id"]. "<br>";
+    //         echo $row["user"]. "<br>";
+    //         echo $row["reg_date"]. "<br>";
+    // }
+
+    // mysqli_close($conn);
+?> 
+....................................................................................................
+-->
+
