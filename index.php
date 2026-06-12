@@ -1,3 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>PHP Practice</h2>
+
+<a href="basics.php">Basics</a><br>
+<a href="home.php">Home</a><br>
+<a href="about.php">About</a><br>
+
+</body>
+</html>
 <!-- class 1
 <?php
 echo "I love pizza <br>";

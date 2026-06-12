@@ -162,13 +162,13 @@ if (isset($_POST["login"])) {
 -->
 
 <!-- <?php
-// include() = Copies the content of a file (php/html/text)
-//              and includes it in your php file.
-//              Sections of our website become reusable
-//              Changes only need to be made in one place
+        // include() = Copies the content of a file (php/html/text)
+        //              and includes it in your php file.
+        //              Sections of our website become reusable
+        //              Changes only need to be made in one place
 
-            include("header.html");
-?>
+        include("header.html");
+        ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -187,34 +187,165 @@ if (isset($_POST["login"])) {
 </html>
 
 <?php
-    include("footer.html");
+include("footer.html");
 ?> 
 ....................................................................................................
 -->
 
 <!-- <?php
 
-    // cookie = Information about a user stored in a user's web-browser
-    //          targeted advertisements, browsing preferences, and
-    //          other non-sensitive data
-    //          F12 -> applications to view cookies
+        // cookie = Information about a user stored in a user's web-browser
+        //          targeted advertisements, browsing preferences, and
+        //          other non-sensitive data
+        //          F12 -> applications to view cookies
 
-    setcookie("fav_food", "pizza", time() + (86400 * 2), "/");
-    setcookie("fav_drink", "coffee", time() + (86400 * 3), "/");
-    setcookie("fav_dessert", "ice cream", time() + (86400 * 4), "/");
-    
-    foreach($_COOKIE as $key => $value){
-        echo"{$key} = {$value} <br>";
-    }
-    
+        setcookie("fav_food", "pizza", time() + (86400 * 2), "/");
+        setcookie("fav_drink", "coffee", time() + (86400 * 3), "/");
+        setcookie("fav_dessert", "ice cream", time() + (86400 * 4), "/");
 
-    if(isset($_COOKIE["fav_food"])){
-        echo"BUY SOME {$_COOKIE["fav_food"]} !!!";
+        foreach ($_COOKIE as $key => $value) {
+            echo "{$key} = {$value} <br>";
+        }
+
+
+        if (isset($_COOKIE["fav_food"])) {
+            echo "BUY SOME {$_COOKIE["fav_food"]} !!!";
+        } else {
+            echo "I don't know your favorite food";
+        }
+        ?>
+....................................................................................................
+-->
+<!-- 
+<?php
+session_start();
+
+
+if (isset($_POST["login"])) {
+
+    if (!empty($_POST["username"]) && !empty($_POST["password"])) {
+        $_SESSION["username"] = $_POST["username"];
+        $_SESSION["password"] = $_POST["password"];
+
+        header("Location: home.php");
     }
-    else{
-        echo"I don't know your favorite food";
-    }
+    // else{
+    //     echo "Missing username/password <br>";
+    // }
+}
+
+// $_SESSION["username"] = "Pritam";
+// $_SESSION["password"] = "123";
+
+// echo $_SESSION["username"]."<br>";
+// echo $_SESSION["password"]."<br>";
 ?>
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login Form</title>
+</head>
+
+<body style="margin:0; font-family:Arial, sans-serif; background:#f4f4f4; display:flex; justify-content:center; align-items:center; height:100vh;">
+
+    <div style="background:white; padding:30px; width:320px; border-radius:10px; box-shadow:0 0 15px rgba(0,0,0,0.2);">
+
+        <h2 style="text-align:center; margin-bottom:20px;">Login</h2>
+
+        <form action="basics.php" method="post">
+
+            <label style="font-weight:bold;">Username</label><br>
+            <input type="text" name="username"
+                style="width:100%; padding:10px; margin-top:5px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px; box-sizing:border-box;">
+
+            <label style="font-weight:bold;">Password</label><br>
+            <input type="password" name="password"
+                style="width:100%; padding:10px; margin-top:5px; margin-bottom:20px; border:1px solid #ccc; border-radius:5px; box-sizing:border-box;">
+
+            <input type="submit" name="login" value="login"
+                style="width:100%; padding:10px; background:#007bff; color:white; border:none; border-radius:5px; cursor:pointer; font-size:16px;">
+            
+        </form>
+
+    </div>
+
+</body>
+
+</html>
+......................................................................................
+-->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="<?php htmlspecialchars($_SERVER["PHP_SELF"]) ?>" method="post">
+        username:<br>
+        <input type="text" name="username">
+        <input type="submit" name="submit"><br>
+    </form>
+</body>
+
+</html>
+
+<?php
+
+// $_SERVER = SGB that contains headers, paths, and script locations.
+//            The entries in this array are created by the web server.
+//            Shows nearly everything you need to know about the current web page env.
+
+// foreach($_SERVER as $key => $value){
+//     echo"{$key} = {$value} <br>";
+// }
+?> 
+....................................................................................................
+-->
+<!-- 
+<?php
+// HASHING: 
+$password = "Pizza123";
+
+$hash = password_hash($password, PASSWORD_DEFAULT);
+
+if (password_verify("Pizza123", $hash)) {
+    echo "You are logged in";
+} else {
+    echo "Incorrect password";
+}
+?> 
 ....................................................................................................
 -->
 
+<!-- <?php
+$db_server = "127.0.0.1";
+$db_user = "root";
+$db_pass = "";
+$db_name = "businessdb";
+$db_port = 3307;
+
+try{
+$conn = mysqli_connect(
+    $db_server,
+    $db_user,
+    $db_pass,
+    $db_name,
+    $db_port
+);
+}catch(mysqli_sql_exception){
+    echo "Could not connect";
+}
+
+if ($conn) {
+    echo "You are connected";
+}
+?>
+....................................................................................................
+-->
